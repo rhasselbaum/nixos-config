@@ -34,7 +34,6 @@ in
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
     socketActivation = false; # too slow for headless; start at boot instead
   };
 
