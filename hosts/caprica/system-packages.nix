@@ -52,6 +52,7 @@
       vscodeExtensions = with vscode-extensions; [
         ms-python.python
         bbenoist.nix
+        k--kato.intellij-idea-keybindings
       ];
     })
     opencode
