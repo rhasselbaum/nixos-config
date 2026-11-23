@@ -7,6 +7,13 @@ in
 {
   options.programs.snapcast-caprica = {
     enable = mkEnableOption "Snapcast Caprica client";
+    player = mkOption {
+      default = "alsa";
+      type = types.enum [ "alsa" "pulse" "pipewire" "file" ];
+      description = ''
+        Audio playback backend.
+      '';
+    };
     soundcard = mkOption {
       default = "";
       type = types.str;
@@ -36,7 +43,7 @@ in
           Restart = "no";
           ExecStart = ''
             ${pkgs.coreutils}/bin/timeout --preserve-status 250m \
-              ${pkgs.snapcast}/bin/snapclient -h caprica.hasselbaum.net -p 1704${if cfg.soundcard != "" then " -s ${cfg.soundcard}" else ""}${if cfg.latency != 0 then " --latency ${builtins.toString cfg.latency}" else ""}
+              ${pkgs.snapcast}/bin/snapclient --player ${cfg.player} -h caprica.hasselbaum.net -p 1704${if cfg.soundcard != "" then " -s ${cfg.soundcard}" else ""}${if cfg.latency != 0 then " --latency ${builtins.toString cfg.latency}" else ""}
           '';
         };
       };

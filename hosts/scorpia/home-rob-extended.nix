@@ -3,6 +3,7 @@
 {
   programs.snapcast-caprica = {
     enable = true;
+    player = "pipewire";
     latency = 210;
   };
   # Link/unlink Pipewire default audio output device monitor to Snapcast.

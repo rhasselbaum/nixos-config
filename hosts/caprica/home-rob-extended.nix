@@ -121,5 +121,8 @@ in
   '';
 
   # Also support the client for whole home audio.
-  programs.snapcast-caprica.enable = true;
+  programs.snapcast-caprica = {
+    enable = true;
+    player = "pipewire";
+  };
 }
