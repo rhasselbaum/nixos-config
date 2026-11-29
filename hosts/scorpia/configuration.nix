@@ -35,27 +35,6 @@ in
     ];
   };
 
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
-  # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
-
-  # Reboot if Internet connectivity is lost for 10 minutes. This is temporary until I figure
-  # out why the bridge interface seems to fail a couple times a week.
-  systemd.services.network-or-bust = {
-    description = "network-or-bust";
-    after = [ "network.target" ];
-    wantedBy = [ "multi-user.target" ];
-    serviceConfig = {
-      Type = "simple";
-      ExecStart = "${inputs.host-tools.defaultPackage.${pkgs.stdenv.hostPlatform.system}}/bin/network-or-bust";
-      Restart = "no";  # don't be a hero if thing's go sideways
-    };
-  };
-
   # Syncthing
   services.syncthing = {
     enable = true;
