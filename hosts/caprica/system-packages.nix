@@ -58,6 +58,8 @@
     opencode
     e2fsprogs
     dig
+    streamcontroller
+    usbutils
   ];
   nixpkgs.config.allowUnfree = true;
 

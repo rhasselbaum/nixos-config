@@ -40,6 +40,7 @@ in
           - ${home-dir}/Wallpaper
           - ${home-dir}/.wireguard
           - ${home-dir}/.ssh
+          - ${home-dir}/.var/app/com.core447.StreamController/data
         excludes:
           - '**'
 
