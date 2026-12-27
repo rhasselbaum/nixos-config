@@ -4,7 +4,7 @@
   programs.snapcast-caprica = {
     enable = true;
     player = "pipewire";
-    latency = 210;
+    latency = 240;
   };
   # Link/unlink Pipewire default audio output device monitor to Snapcast.
   home.file.".mqtt-launcher/launcher.conf.d/20-topics".text = ''
