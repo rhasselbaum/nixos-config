@@ -110,20 +110,14 @@ in
           "start": [ 'systemctl', '--user', 'start', 'pw-snapcast-link.service' ],
           "stop": [ 'systemctl', '--user', 'stop', 'pw-snapcast-link.service' ],
         },
-        "home-audio/snapcast/downstairs/stream-control": {
-          "start": [ 'systemctl', '--user', 'start', 'snapcast-caprica.service' ],
-          "stop": [ 'systemctl', '--user', 'stop', 'snapcast-caprica.service' ],
-        },
-        "home-audio/snapcast/kitchen/stream-control": {
-          "start": [ 'systemctl', '--user', 'start', 'snapcast-caprica.service' ],
-          "stop": [ 'systemctl', '--user', 'stop', 'snapcast-caprica.service' ],
-        },
     }
   '';
 
-  # Also support the client for whole home audio.
+  # Also support the client for whole home audio, pinned to analog output.
   programs.snapcast-caprica = {
     enable = true;
     player = "pipewire";
+    soundcard = "alsa_output.pci-0000_00_1f.3.analog-stereo";
+    alwaysOn = true;
   };
 }

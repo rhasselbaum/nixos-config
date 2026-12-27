@@ -21,6 +21,14 @@ in
         Sound device for output.
       '';
     };
+    alwaysOn = mkOption {
+      default = false;
+      type = types.bool;
+      description = ''
+        Keep the client running whenever its dependencies are up, instead of
+        starting it on demand with a time limit.
+      '';
+    };
     latency = mkOption {
       default = 0;
       type = types.int;
@@ -40,11 +48,14 @@ in
         };
         Service = {
           Type = "exec";
-          Restart = "no";
+          Restart = if cfg.alwaysOn then "always" else "no";
+          RestartSec = mkIf cfg.alwaysOn 5;
           ExecStart = ''
-            ${pkgs.coreutils}/bin/timeout --preserve-status 250m \
-              ${pkgs.snapcast}/bin/snapclient --player ${cfg.player} -h caprica.hasselbaum.net -p 1704${if cfg.soundcard != "" then " -s ${cfg.soundcard}" else ""}${if cfg.latency != 0 then " --latency ${builtins.toString cfg.latency}" else ""}
+            ${optionalString (!cfg.alwaysOn) "${pkgs.coreutils}/bin/timeout --preserve-status 250m "}${pkgs.snapcast}/bin/snapclient --player ${cfg.player} -h caprica.hasselbaum.net -p 1704${if cfg.soundcard != "" then " -s ${cfg.soundcard}" else ""}${if cfg.latency != 0 then " --latency ${builtins.toString cfg.latency}" else ""}
           '';
+        };
+        Install = mkIf cfg.alwaysOn {
+          WantedBy = [ "default.target" "pipewire.service" ];
         };
       };
     };
