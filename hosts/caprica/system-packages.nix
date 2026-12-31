@@ -60,8 +60,22 @@
     dig
     streamcontroller
     usbutils
+    hyperhdr
   ];
   nixpkgs.config.allowUnfree = true;
+
+  nixpkgs.overlays = [
+    # HyperHDR 22.0.0 times out after 500 ms, too soon to read the details from a large Hue bridge.
+    # Remove after upgrading: https://github.com/awawa-dev/HyperHDR/issues/1666
+    (final: prev: {
+      hyperhdr = prev.hyperhdr.overrideAttrs (old: {
+        postPatch = (old.postPatch or "") + ''
+          substituteInPlace sources/led-drivers/net/ProviderRestApi.cpp \
+            --replace-fail "TIMEOUT = (500)" "TIMEOUT = (5000)"
+        '';
+      });
+    })
+  ];
 
   # Needed for VS Code under Wayland. See https://nixos.wiki/wiki/Visual_Studio_Code
   environment.sessionVariables.NIXOS_OZONE_WL = "1";

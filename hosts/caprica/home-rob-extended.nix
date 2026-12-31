@@ -100,6 +100,22 @@ in
         '';
       };
     };
+
+    services.hyperhdr = {
+      Unit = {
+        Description = "HyperHDR ambient lighting";
+        PartOf = [ "graphical-session.target" ];
+        After = [ "graphical-session.target" ];
+      };
+
+      Service = {
+        ExecStart = "${pkgs.hyperhdr}/bin/hyperhdr --pipewire";
+        Restart = "on-failure";
+        RestartSec = 2;
+      };
+
+      # Install.WantedBy = [ "graphical-session.target" ];
+    };
   };
 
   # Make Snapcast the default audio output while whole home audio is playing.
